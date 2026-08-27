@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कुशीनगर आवाज - अपनी समस्या, अपनी आवाज</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Poppins / Noto Sans Devanagari for clean Hindi typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col justify-between">
+
+  <!-- ================= TOP HEADER / NAVBAR ================= -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center space-x-3 space-x-reverse">
+        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold border border-emerald-300">
+          <i data-lucide="landmark" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-gray-900 leading-none">Kushinagar Awaaz</h1>
+          <span class="text-xs text-gray-500">अपनी समस्या, अपनी आवाज</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center space-x-6">
+        <a href="#" class="flex items-center text-sm font-semibold text-emerald-700 border-b-2 border-emerald-600 pb-1">
+          <i data-lucide="home" class="w-4 h-4 mr-1.5"></i> होम
+        </a>
+        <a href="#feed" class="flex items-center text-sm font-medium text-gray-600 hover:text-emerald-600">
+          <i data-lucide="message-square" class="w-4 h-4 mr-1.5"></i> समस्याएँ
+        </a>
+        <a href="#report-modal" onclick="openModal()" class="flex items-center text-sm font-medium text-gray-600 hover:text-emerald-600">
+          <i data-lucide="plus-circle" class="w-4 h-4 mr-1.5"></i> शिकायत दर्ज करें
+        </a>
+        <a href="#" class="flex items-center text-sm font-medium text-gray-600 hover:text-emerald-600">
+          <i data-lucide="bell-ring" class="w-4 h-4 mr-1.5"></i> अपडेट्स
+        </a>
+        <a href="#" class="flex items-center text-sm font-medium text-gray-600 hover:text-emerald-600">
+          <i data-lucide="users" class="w-4 h-4 mr-1.5"></i> हमारे बारे में
+        </a>
+        <a href="#" class="flex items-center text-sm font-medium text-gray-600 hover:text-emerald-600">
+          <i data-lucide="phone" class="w-4 h-4 mr-1.5"></i> संपर्क करें
+        </a>
+      </nav>
+
+      <!-- Right Action Items -->
+      <div class="flex items-center space-x-3">
+        <!-- Notification Bell with Counter -->
+        <button class="relative p-2 text-gray-600 hover:bg-gray-100 rounded-full">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">3</span>
+        </button>
+
+        <!-- Login / Signup Button -->
+        <button class="flex items-center bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition">
+          <i data-lucide="user" class="w-4 h-4 mr-2"></i> लॉगिन / साइनअप
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN BODY CONTAINER ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- ================= LEFT SIDEBAR: FILTERS ================= -->
+      <aside class="lg:col-span-3 space-y-5">
+        
+        <!-- Location Selection Card -->
+        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-4">
+          <div class="flex items-center text-emerald-800 font-bold text-sm">
+            <i data-lucide="map-pin" class="w-4 h-4 mr-1.5 text-emerald-600"></i> कुशीनगर, उत्तर प्रदेश
+          </div>
+
+          <!-- Block Dropdown -->
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">ब्लॉक चुनें</label>
+            <select id="block-select" onchange="filterVillages()" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg p-2.5 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="all">सभी ब्लॉक</option>
+              <option value="padrauna">पडरौना</option>
+              <option value="kasya">कसया</option>
+              <option value="hata">हाटा</option>
+              <option value="tamkuhi">तमकुही राज</option>
+            </select>
+          </div>
+
+          <!-- Village Dropdown -->
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">गाँव चुनें</label>
+            <select id="village-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg p-2.5 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="all">सभी गाँव</option>
+              <option value="chakia">चकिया</option>
+              <option value="rampur">रामपुर बांगड़</option>
+              <option value="bherwa">भैरहवा खुर्द</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Problem Categories Sidebar List -->
+        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+          <h3 class="text-sm font-bold text-gray-800 mb-3">समस्या के प्रकार</h3>
+          <ul class="space-y-1">
+            <li>
+              <button onclick="filterCategory('electricity')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-amber-100 text-amber-600 rounded mr-3"><i data-lucide="zap" class="w-4 h-4"></i></span>
+                <span class="font-medium">बिजली की समस्या</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('road')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-slate-100 text-slate-700 rounded mr-3"><i data-lucide="car" class="w-4 h-4"></i></span>
+                <span class="font-medium">सड़क / रास्ता</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('water')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-blue-100 text-blue-600 rounded mr-3"><i data-lucide="droplet" class="w-4 h-4"></i></span>
+                <span class="font-medium">पानी की समस्या</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('sanitation')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-emerald-100 text-emerald-600 rounded mr-3"><i data-lucide="trash-2" class="w-4 h-4"></i></span>
+                <span class="font-medium">सफाई / कचरा</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('school')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-purple-100 text-purple-600 rounded mr-3"><i data-lucide="book-open" class="w-4 h-4"></i></span>
+                <span class="font-medium">स्कूल / शिक्षा</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('health')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-red-100 text-red-600 rounded mr-3"><i data-lucide="cross" class="w-4 h-4"></i></span>
+                <span class="font-medium">स्वास्थ्य सुविधा</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('police')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-indigo-100 text-indigo-600 rounded mr-3"><i data-lucide="shield" class="w-4 h-4"></i></span>
+                <span class="font-medium">पुलिस संबंधित</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('panchayat')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-orange-100 text-orange-600 rounded mr-3"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+                <span class="font-medium">ग्राम पंचायत / प्रधान</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="filterCategory('other')" class="w-full flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 group transition">
+                <span class="p-1.5 bg-gray-100 text-gray-600 rounded mr-3"><i data-lucide="more-horizontal" class="w-4 h-4"></i></span>
+                <span class="font-medium">अन्य समस्याएँ</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick Post Button -->
+        <button onclick="openModal()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-medium py-3 rounded-xl flex items-center justify-center shadow-md transition">
+          <i data-lucide="plus" class="w-5 h-5 mr-2"></i> नई समस्या दर्ज करें
+        </button>
+
+      </aside>
+
+      <!-- ================= CENTER FEED: HERO & ISSUES ================= -->
+      <section class="lg:col-span-6 space-y-6">
+        
+        <!-- Hero Banner -->
+        <div class="relative rounded-2xl overflow-hidden shadow-sm bg-gradient-to-r from-emerald-900/80 via-emerald-800/60 to-transparent">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=1200&q=80" alt="Kushinagar Stupa" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-50" />
+          <div class="relative p-6 sm:p-8 text-white max-w-md">
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">कुशीनगर की आवाज</h2>
+            <h3 class="text-lg font-medium text-emerald-200 mb-2">आपकी समस्या, हमारा प्रयास</h3>
+            <p class="text-xs sm:text-sm text-gray-100 mb-5 leading-relaxed">
+              अपने गाँव, मोहल्ले या क्षेत्र की समस्याओं को साझा करें और कुशीनगर को बेहतर बनाने में योगदान दें।
+            </p>
+            <button onclick="openModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center shadow transition">
+              <i data-lucide="edit-3" class="w-4 h-4 mr-2"></i> समस्या दर्ज करें
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Grid Icons -->
+        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center mb-1"><i data-lucide="zap" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">बिजली</div>
+            <div class="text-[9px] text-gray-500">128 केस</div>
+          </div>
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-slate-100 text-slate-700 rounded-lg flex items-center justify-center mb-1"><i data-lucide="car" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">सड़क</div>
+            <div class="text-[9px] text-gray-500">96 केस</div>
+          </div>
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-1"><i data-lucide="droplet" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">पानी</div>
+            <div class="text-[9px] text-gray-500">74 केस</div>
+          </div>
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-1"><i data-lucide="trash-2" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">सफाई</div>
+            <div class="text-[9px] text-gray-500">53 केस</div>
+          </div>
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-1"><i data-lucide="book-open" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">स्कूल</div>
+            <div class="text-[9px] text-gray-500">41 केस</div>
+          </div>
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-red-100 text-red-600 rounded-lg flex items-center justify-center mb-1"><i data-lucide="cross" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">स्वास्थ्य</div>
+            <div class="text-[9px] text-gray-500">38 केस</div>
+          </div>
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-1"><i data-lucide="shield" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">पुलिस</div>
+            <div class="text-[9px] text-gray-500">27 केस</div>
+          </div>
+          <!-- Item -->
+          <div class="bg-white p-2.5 rounded-xl border border-gray-200 text-center hover:shadow-sm cursor-pointer transition">
+            <div class="w-8 h-8 mx-auto bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center mb-1"><i data-lucide="more-horizontal" class="w-4 h-4"></i></div>
+            <div class="text-[11px] font-bold text-gray-800">अन्य</div>
+            <div class="text-[9px] text-gray-500">22 केस</div>
+          </div>
+        </div>
+
+        <!-- Feed Filter Bar -->
+        <div id="feed" class="flex items-center justify-between pt-2">
+          <h3 class="text-base font-bold text-gray-900 flex items-center">
+            हाल की समस्याएँ
+          </h3>
+          <div class="flex items-center space-x-2">
+            <select class="bg-white border border-gray-300 text-xs rounded-lg px-2.5 py-1.5 text-gray-700 font-medium">
+              <option>सभी गाँव</option>
+              <option>चकिया</option>
+              <option>रामपुर बांगड़</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Issue Cards Container -->
+        <div id="issue-list" class="space-y-4">
+          
+          <!-- Card 1 -->
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row gap-4">
+            <div class="relative sm:w-44 h-36 flex-shrink-0">
+              <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=600&q=80" alt="Broken Road" class="w-full h-full object-cover rounded-lg" />
+              <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded flex items-center"><i data-lucide="camera" class="w-3 h-3 mr-1"></i> 3</span>
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded">सड़क की समस्या</span>
+                  <span class="bg-orange-100 text-orange-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Pending</span>
+                </div>
+                <h4 class="font-bold text-sm text-gray-900 mb-1">ग्राम चकिया में रोड पूरी तरह टूटी हुई है</h4>
+                <p class="text-xs text-gray-600 line-clamp-2">ग्राम चकिया से बाजार जाने वाली सड़क बहुत खराब है। बारिश में पानी भर जाता है और आने-जाने में दिक्कत होती है।</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                <div class="flex items-center space-x-3">
+                  <span class="flex items-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1 text-gray-400"></i> चकिया, पडरौना ब्लॉक</span>
+                  <span class="flex items-center"><i data-lucide="clock" class="w-3.5 h-3.5 mr-1 text-gray-400"></i> 2 दिन पहले</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <button class="flex items-center text-gray-600 hover:text-emerald-700 font-medium"><i data-lucide="thumbs-up" class="w-3.5 h-3.5 mr-1"></i> 25</button>
+                  <button class="flex items-center text-gray-600 hover:text-emerald-700 font-medium"><i data-lucide="message-circle" class="w-3.5 h-3.5 mr-1"></i> 8</button>
+                  <button class="text-gray-500 hover:text-gray-800"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row gap-4">
+            <div class="relative sm:w-44 h-36 flex-shrink-0">
+              <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=80" alt="Electricity Issue" class="w-full h-full object-cover rounded-lg" />
+              <span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded flex items-center"><i data-lucide="camera" class="w-3 h-3 mr-1"></i> 2</span>
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded">बिजली की समस्या</span>
+                  <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Under Review</span>
+                </div>
+                <h4 class="font-bold text-sm text-gray-900 mb-1">बार-बार बिजली कटौती हो रही है</h4>
+                <p class="text-xs text-gray-600 line-clamp-2">हमारे गाँव में रोजाना कई-कई बार बिजली चली जाती है। बच्चे पढ़ नहीं पाते और बहुत परेशानी होती है।</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                <div class="flex items-center space-x-3">
+                  <span class="flex items-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1 text-gray-400"></i> रामपुर बा
